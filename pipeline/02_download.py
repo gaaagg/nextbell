@@ -99,7 +99,7 @@ def merge_incremental(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
         old = old.join(first, on="ticker")
         hit = old["factor"].notna() & (old["date"] < old["d0"]) & ((old["factor"] - 1).abs() > 1e-4)
         for c in ["open", "high", "low", "close"]:
-                        old[c] = old[c].astype("float64")
+            old[c] = old[c].astype("float64")
             old.loc[hit, c] = (
                 old.loc[hit, c].astype("float64")
                 * old.loc[hit, "factor"].astype("float64")
