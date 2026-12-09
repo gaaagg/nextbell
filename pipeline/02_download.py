@@ -105,6 +105,7 @@ def merge_incremental(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
                 * old.loc[hit, "factor"].astype("float64")
             )
         split = hit & (np.log(old["factor"].where(hit, 1.0)).abs() > np.log(1.3))
+        old["volume"] = old["volume"].astype("float64")
         old.loc[split, "volume"] = old.loc[split, "volume"] / old.loc[split, "factor"]
         old = old.drop(columns=["d0", "factor"])
     out = pd.concat([old, new[old.columns]], ignore_index=True)
